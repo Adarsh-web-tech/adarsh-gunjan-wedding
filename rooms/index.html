@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Room Finder · Adarsh &amp; Gunjan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBF6EE; --paper:#FFFDF9; --ink:#33221F; --muted:#7D6B66; --line:#E9DDD0;
+  --maroon:#7A1F2B; --gold:#C98A12; --gold-soft:#F7E7C2;
+  --groom:#2C5A86; --groom-soft:#E1EBF5; --groom-mid:#9DB8D4;
+  --bride:#B2426A; --bride-soft:#F8E1E9; --bride-mid:#E2A6BC;
+  --crew:#A8730B; --crew-soft:#F7EBCF; --crew-mid:#DDBF7E;
+  --land:#F1E8DA; --land-ink:#9A8574; --walk:#E8DCC8;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Mulish",system-ui,sans-serif;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header{background:radial-gradient(120% 140% at 50% -20%,#9B2C3B 0%,var(--maroon) 55%,#5E1520 100%);color:#FFF4E6;text-align:center;padding:26px 16px 58px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;background:var(--ivory);border-radius:50% 50% 0 0/100% 100% 0 0}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:11px;font-weight:700;color:#F3CF8A}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(34px,7vw,52px);margin:6px 0 2px;line-height:1.05}
+h1 .amp{color:#F3CF8A;font-style:italic;padding:0 .12em}
+.sub{opacity:.9;font-size:14px}
+.flourish{display:block;margin:10px auto 0;width:120px;height:12px}
+
+/* Search */
+.searchbar{position:sticky;top:0;z-index:30;padding:10px 0 12px;margin-top:-34px;background:linear-gradient(var(--ivory) 70%,rgba(251,246,238,0))}
+.search{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;box-shadow:0 8px 28px -12px rgba(90,40,30,.35);display:flex;align-items:center;gap:8px;padding:4px 6px 4px 18px}
+.search:focus-within{border-color:var(--gold)}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:17px;padding:12px 0;color:var(--ink);min-width:0}
+.search input::placeholder{color:#A99891}
+.clear{border:0;background:var(--land);width:34px;height:34px;border-radius:50%;display:none;place-items:center;flex:none}
+.clear.show{display:grid}
+.results{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -16px rgba(60,25,20,.35);overflow:hidden;display:none;max-height:min(60vh,420px);overflow-y:auto}
+.results.show{display:block}
+.res{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;padding:12px 16px;border-bottom:1px solid #F3ECE3}
+.res:last-child{border-bottom:0}
+.res:hover,.res.active{background:#FBF3E6}
+.res .who{flex:1;min-width:0}
+.res .nm{font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res .nm mark{background:var(--gold-soft);color:inherit;border-radius:3px;padding:0 1px}
+.res .where{font-size:13px;color:var(--muted);margin-top:2px}
+.res .code{flex:none;font-weight:800;font-size:15px;min-width:52px;text-align:center;padding:7px 8px;border-radius:10px}
+.empty-res{padding:16px;color:var(--muted);font-size:14.5px}
+
+.filters{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#FFF8EF}
+
+/* Map */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px -22px rgba(80,40,20,.4)}
+.mapcard{margin-top:6px;padding:14px 0 10px}
+.maphead{display:flex;justify-content:space-between;align-items:baseline;padding:0 18px 8px;gap:10px;flex-wrap:wrap}
+h2{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:26px;margin:0;color:var(--maroon)}
+.hint{font-size:13px;color:var(--muted)}
+.mapscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.mapscroll svg{display:block;width:100%;height:auto;margin:0 auto;max-width:960px}
+.mapscroll{padding:0 8px}
+.vlbl{font:800 13px Mulish;letter-spacing:.3em;fill:#B09C86}
+.ut.dl{font-size:13px}
+svg.mob .land text{font-size:21px}svg.mob .land .ico{font-size:30px}svg.mob .bld .title{font-size:21px}svg.mob .bld .big{font-size:38px}svg.mob .ut{font-size:15px}svg.mob .ut.dl{font-size:19px}svg.mob .vlbl{font-size:18px}svg.mob .ring{stroke-width:6}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:10px 18px 2px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.swipe{display:none;text-align:center;font-size:12.5px;color:var(--muted);padding-top:6px}
+
+
+/* SVG styling */
+.land rect,.land circle{fill:var(--land);stroke:#DCCDB8;stroke-width:1.5}
+.land text{fill:var(--land-ink);font:700 15px "Mulish";letter-spacing:.06em;text-transform:uppercase}
+.land .ico{font-size:22px}
+.walk{fill:var(--walk)}
+.dash{stroke:#CDBBA2;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round;fill:none}
+.bld{cursor:pointer;outline:none}
+.bld .shell{stroke-width:2;transition:filter .15s}
+.bld:hover .shell,.bld:focus-visible .shell{filter:drop-shadow(0 4px 8px rgba(70,30,20,.25))}
+.bld .title{font:800 15px "Mulish";fill:var(--ink)}
+.bld .big{font:700 30px "Cormorant Garamond";}
+.u{stroke-width:1.5;transition:opacity .2s}
+.u.groom{fill:var(--groom);stroke:var(--groom)}
+.u.bride{fill:var(--bride);stroke:var(--bride)}
+.u.crew{fill:var(--crew);stroke:var(--crew)}
+.u.free{fill:#fff!important;stroke-dasharray:3 3}
+.u.groom.free{stroke:var(--groom-mid)}.u.bride.free{stroke:var(--bride-mid)}
+.ut{font:800 10.5px "Mulish";fill:#fff;pointer-events:none}
+.ut.free{fill:var(--muted)}
+.dim .u:not(.keep),.dim .ut:not(.keep){opacity:.13}
+.star{fill:var(--gold);pointer-events:none}
+.ring{fill:none;stroke:var(--gold);stroke-width:4;pointer-events:none;animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{0%{stroke-opacity:1;stroke-width:5}100%{stroke-opacity:.15;stroke-width:12}}
+.cellhit{fill:none;stroke:#1d1d1d;stroke-width:3;pointer-events:none}
+
+/* Directory */
+section.dir{margin:22px 0 40px}
+.dirhead{display:flex;justify-content:space-between;align-items:center;margin:0 4px 10px;gap:10px;flex-wrap:wrap}
+.toggle{font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.toggle input{accent-color:var(--maroon);width:18px;height:18px}
+.group{margin-bottom:14px;overflow:hidden}
+.group summary{list-style:none;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.group summary::-webkit-details-marker{display:none}
+.group summary h3{margin:0;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--maroon)}
+.group summary .count{font-size:13px;color:var(--muted)}
+.group summary .chev{transition:transform .2s;margin-left:10px}
+.group[open] summary .chev{transform:rotate(180deg)}
+.rows{border-top:1px solid #F1E8DD}
+.row{display:flex;gap:14px;align-items:flex-start;padding:12px 18px;border-bottom:1px solid #F5EEE5;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.row:last-child{border-bottom:0}
+.row:hover{background:#FCF6EC}
+.code{font-weight:800;font-size:15px;min-width:54px;text-align:center;padding:7px 6px;border-radius:10px;flex:none}
+.code.groom{background:var(--groom-soft);color:var(--groom)}
+.code.bride{background:var(--bride-soft);color:var(--bride)}
+.code.crew{background:var(--crew-soft);color:var(--crew)}
+.row .names{font-size:15px;line-height:1.45;padding-top:4px}
+.row .names.free{color:#A89891;font-style:italic}
+
+/* Sheet */
+.backdrop{position:fixed;inset:0;background:rgba(40,18,14,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.backdrop.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:50;left:0;right:0;bottom:0;background:var(--paper);border-radius:24px 24px 0 0;box-shadow:0 -12px 40px -10px rgba(50,20,15,.4);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-height:78vh;display:flex;flex-direction:column}
+.sheet.show{transform:none}
+.sheet.peek{max-height:52vh}
+@media (min-width:900px){.sheet{left:auto;top:0;width:420px;max-height:none;border-radius:24px 0 0 24px;transform:translateX(105%)}.sheet.peek{max-height:none}}
+.grab{width:44px;height:5px;border-radius:9px;background:#E2D6C7;margin:10px auto 0}
+@media (min-width:900px){.grab{display:none}}
+.sh-head{display:flex;align-items:flex-start;gap:12px;padding:14px 20px 12px;border-bottom:1px solid #F1E8DD}
+.sh-head h3{margin:0;font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.05;color:var(--maroon)}
+.sh-head .meta{font-size:13.5px;color:var(--muted);margin-top:4px}
+.x{margin-left:auto;border:0;background:var(--land);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.sh-body{overflow-y:auto;padding:14px 16px 26px;-webkit-overflow-scrolling:touch}
+.unit{border:1.5px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;background:#fff;transition:box-shadow .25s,border-color .25s}
+.unit.hit{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+.unit .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.unit .rn{font-weight:800;font-size:18px}
+.pill{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.pill.groom{background:var(--groom-soft);color:var(--groom)}
+.pill.bride{background:var(--bride-soft);color:var(--bride)}
+.pill.crew{background:var(--crew-soft);color:var(--crew)}
+.unit .cap{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right}
+.people{display:flex;flex-wrap:wrap;gap:7px}
+.person{background:var(--ivory);border:1px solid #EEE3D5;border-radius:10px;padding:7px 11px;font-size:15px;font-weight:600}
+.person.hit{background:var(--gold-soft);border-color:var(--gold)}
+.person.vip{background:linear-gradient(135deg,#FFF3D6,#F8E2B0);border-color:var(--gold)}
+.unit .none{color:#A89891;font-style:italic;font-size:14.5px}
+.unit .note{font-size:13.5px;color:var(--muted);margin-top:8px;font-style:italic}
+.sh-foot{padding:0 16px 18px}
+.btn{width:100%;border:1.5px solid var(--ink);background:var(--ink);color:#FFF8EF;border-radius:14px;padding:13px 16px;font-weight:800;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.minitoggle{display:flex;justify-content:flex-end;padding:0 4px 10px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 16px 34px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Wedding Room Finder</div>
+  <h1>Adarsh <span class="amp">&amp;</span> Gunjan</h1>
+  <div class="sub">Find your room · tap a villa or cottage on the map</div>
+  <svg class="flourish" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6h44M74 6h44" stroke="#F3CF8A" stroke-width="1.2"/><path d="M60 1l5 5-5 5-5-5z" fill="#F3CF8A"/></svg>
+</header>
+
+<div class="searchbar">
+  <div class="wrap">
+    <div class="search" role="combobox" aria-expanded="false" aria-haspopup="listbox" id="combo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <label for="q" class="sr">Search guest name or room number</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search your name or room no." aria-controls="results">
+      <button class="clear" id="clear" aria-label="Clear search"><svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="results" id="results" role="listbox"></div>
+    </div>
+    <div class="filters" role="group" aria-label="Show side">
+      <button class="chip" data-side="all" aria-pressed="true">All rooms</button>
+      <button class="chip" data-side="groom" aria-pressed="false"><span class="dot" style="background:var(--groom)"></span>Groom side</button>
+      <button class="chip" data-side="bride" aria-pressed="false"><span class="dot" style="background:var(--bride)"></span>Bride side</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="card mapcard" id="mapcard">
+    <div class="maphead"><h2>Resort map</h2><span class="hint">Tap any villa, cottage or dormitory</span></div>
+    <div class="mapscroll" id="mapscroll"><svg id="map" viewBox="40 70 1140 830" role="img" aria-label="Resort map"></svg></div>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--groom)"></i>Groom side</span>
+      <span><i class="sw" style="background:var(--bride)"></i>Bride side</span>
+      <span><i class="sw" style="background:var(--crew)"></i>Event crew</span>
+      <span><i class="sw" style="background:#fff;border:1.5px dashed #B9A79C"></i>Not allotted yet</span>
+      <span><svg width="14" height="14" viewBox="-7 -7 14 14"><path class="star" d="M0-6l1.8 3.9 4.2.5-3.1 2.9.8 4.2L0 3.4-3.7 5.5l.8-4.2L-6-1.6l4.2-.5z"/></svg>Bride’s &amp; Groom’s rooms</span>
+    </div>
+  </div>
+
+  <section class="dir">
+    <div class="dirhead"><h2>All rooms</h2>
+      <label class="toggle"><input type="checkbox" id="hideEmpty" checked> Hide rooms not allotted</label></div>
+    <div id="dir"></div>
+  </section>
+</main>
+<footer>Names only · contact the family for phone numbers</footer>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="grab"></div>
+  <div class="sh-head"><div><h3 id="shTitle"></h3><div class="meta" id="shMeta"></div></div>
+    <button class="x" id="shClose" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sh-body" id="shBody"></div>
+  <div class="sh-foot" id="shFoot"></div>
+</aside>
+
+<script>
+const ROOMS = [{"id": "A1", "kind": "villa", "grp": "A", "side": "groom", "occ": "4", "extra": "1", "people": ["Roshan", "Vicky", "Ujju", "Tejas"], "note": "Friends", "special": null}, {"id": "A2", "kind": "villa", "grp": "A", "side": "groom", "occ": "4", "extra": "1", "people": ["Neeraj Ji Maharaj"], "note": null, "special": null}, {"id": "B1", "kind": "villa", "grp": "B", "side": "groom", "occ": "4", "extra": "1", "people": ["Roger", "Nick"], "note": "Office colleagues · 4 people", "special": null}, {"id": "B2", "kind": "villa", "grp": "B", "side": "groom", "occ": "4", "extra": "1", "people": [], "note": null, "special": null}, {"id": "B3", "kind": "villa", "grp": "B", "side": "groom", "occ": "8", "extra": "3", "people": [], "note": null, "special": null}, {"id": "C1", "kind": "villa", "grp": "C", "side": "groom", "occ": "4", "extra": "1", "people": [], "note": null, "special": null}, {"id": "C2", "kind": "villa", "grp": "C", "side": "groom", "occ": "4", "extra": "1", "people": ["Narayan Ji Apurva"], "note": null, "special": null}, {"id": "C3", "kind": "villa", "grp": "C", "side": "groom", "occ": "8", "extra": "3", "people": ["Shivshankar Ji Apurva (10 Members)"], "note": null, "special": null}, {"id": "D1", "kind": "villa", "grp": "D", "side": "groom", "occ": "4", "extra": "1", "people": ["Kishor Khatti", "Manoj Khatti", "Jitu Moyal"], "note": null, "special": null}, {"id": "D2", "kind": "villa", "grp": "D", "side": "groom", "occ": "4", "extra": "1", "people": ["Kishor Kinjra", "Prafull Didwaniya"], "note": null, "special": null}, {"id": "D3", "kind": "villa", "grp": "D", "side": "groom", "occ": "8", "extra": "3", "people": ["Kanhaiya Ji Saran", "Vijay", "Sagar Ji", "Motilal Ji", "Kiran (Akola)"], "note": null, "special": null}, {"id": "E1", "kind": "villa", "grp": "E", "side": "groom", "occ": "4", "extra": "1", "people": ["Sitaram Ji Apurva"], "note": null, "special": null}, {"id": "E2", "kind": "villa", "grp": "E", "side": "groom", "occ": "4", "extra": "1", "people": [], "note": null, "special": null}, {"id": "E3", "kind": "villa", "grp": "E", "side": "groom", "occ": "8", "extra": "3", "people": ["Mayur Verma", "Manoj Ji Badsar", "Dhanesh Khatti"], "note": null, "special": null}, {"id": "F1", "kind": "villa", "grp": "F", "side": "groom", "occ": "4", "extra": "1", "people": ["Vipul", "Vaibhav Apurva"], "note": null, "special": null}, {"id": "F2", "kind": "villa", "grp": "F", "side": "groom", "occ": "4", "extra": "1", "people": ["Radheshyam Ji Apurva", "Prakash Apurva"], "note": null, "special": null}, {"id": "F3", "kind": "villa", "grp": "F", "side": "groom", "occ": "8", "extra": "3", "people": ["Anchal's Friend"], "note": null, "special": null}, {"id": "G1", "kind": "villa", "grp": "G", "side": "groom", "occ": "4", "extra": "1", "people": ["Rajesh Ji Apurva", "Deepak Ji Saran"], "note": null, "special": null}, {"id": "G2", "kind": "villa", "grp": "G", "side": "groom", "occ": "4", "extra": "1", "people": ["Umesh Ji Desle"], "note": null, "special": null}, {"id": "G3", "kind": "villa", "grp": "G", "side": "groom", "occ": "8", "extra": "3", "people": ["Rajju-Dinesh Ji", "Deepak Verma", "Devendra Ji Rajput", "Gopal Ji Saran"], "note": null, "special": null}, {"id": "H1", "kind": "villa", "grp": "H", "side": "bride", "occ": "4", "extra": "1", "people": ["Navin Buchade", "Pinki Buchade", "Kavita Buchade", "Vishal Mandlik", "Sangeeta Sharma", "Ruchi Sharma"], "note": null, "special": null, "span": ["H1", "H2", "H3"]}, {"id": "H2", "kind": "villa", "grp": "H", "side": "bride", "occ": "4", "extra": "1", "people": ["Navin Buchade", "Pinki Buchade", "Kavita Buchade", "Vishal Mandlik", "Sangeeta Sharma", "Ruchi Sharma"], "note": null, "special": null, "span": ["H1", "H2", "H3"]}, {"id": "H3", "kind": "villa", "grp": "H", "side": "bride", "occ": "8", "extra": "3", "people": ["Navin Buchade", "Pinki Buchade", "Kavita Buchade", "Vishal Mandlik", "Sangeeta Sharma", "Ruchi Sharma"], "note": null, "special": null, "span": ["H1", "H2", "H3"]}, {"id": "I1", "kind": "villa", "grp": "I", "side": "bride", "occ": "4", "extra": "1", "people": ["Krati"], "note": null, "special": null}, {"id": "I2", "kind": "villa", "grp": "I", "side": "bride", "occ": "4", "extra": "1", "people": ["Narendra Holkar", "Preeti Karware", "Alka Verma", "Sachin Bahety", "Bhushan Bire", "Rani Waghmare"], "note": null, "special": null, "span": ["I2", "I3"]}, {"id": "I3", "kind": "villa", "grp": "I", "side": "bride", "occ": "8", "extra": "3", "people": ["Narendra Holkar", "Preeti Karware", "Alka Verma", "Sachin Bahety", "Bhushan Bire", "Rani Waghmare"], "note": null, "special": null, "span": ["I2", "I3"]}, {"id": "J1", "kind": "villa", "grp": "J", "side": "groom", "occ": "4", "extra": "1", "people": ["Pradeep Ji Verma", "Mini"], "note": null, "special": null}, {"id": "J2", "kind": "villa", "grp": "J", "side": "groom", "occ": "4", "extra": "1", "people": ["Suraj Ji Apurva", "Ashok Moyal", "Pradeep Jain"], "note": null, "special": null}, {"id": "J3", "kind": "villa", "grp": "J", "side": "groom", "occ": "8", "extra": "3", "people": ["Omprakash Ji", "Hemprakash Ji", "Gopal Ji Negi", "Vinita", "Sachin Ji Munot"], "note": null, "special": null}, {"id": "K1", "kind": "villa", "grp": "K", "side": "groom", "occ": "4", "extra": "1", "people": ["Kamal Ji Saran"], "note": null, "special": null}, {"id": "K2", "kind": "villa", "grp": "K", "side": "groom", "occ": "4", "extra": "1", "people": ["Rajendra Thada", "Dilip Thada"], "note": null, "special": null}, {"id": "K3", "kind": "villa", "grp": "K", "side": "groom", "occ": "8", "extra": "3", "people": [], "note": null, "special": null}, {"id": "L1", "kind": "villa", "grp": "L", "side": "groom", "occ": "4", "extra": "1", "people": ["Mona-Vaibhav Ji"], "note": null, "special": null}, {"id": "L2", "kind": "villa", "grp": "L", "side": "groom", "occ": "4", "extra": "1", "people": ["Sanskar Negi", "Suresh Negi", "Deepak Negi", "Karan Tuthgar"], "note": null, "special": null}, {"id": "L3", "kind": "villa", "grp": "L", "side": "groom", "occ": "8", "extra": "3", "people": ["Chandu Ji", "Praveen Ji", "Rajesh Ji", "Ashish Ji Didwaniya", "Manisha"], "note": null, "special": null}, {"id": "M1", "kind": "villa", "grp": "M", "side": "groom", "occ": "4", "extra": "1", "people": [], "note": null, "special": null}, {"id": "M2", "kind": "villa", "grp": "M", "side": "groom", "occ": "4", "extra": "1", "people": ["Raju-Rupali (Pune)", "Divya Guntur"], "note": null, "special": null}, {"id": "M3", "kind": "villa", "grp": "M", "side": "groom", "occ": "8", "extra": "3", "people": ["Satish Apurva", "Ashish Apurva", "Suraj Bula", "Chetan Negi", "Sanjay Thada"], "note": null, "special": null}, {"id": "101", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Ravi Bhagwat", "Dilip Bhagwat", "Ashok Bhagwat", "Dipak Bhite", "Mona Bhagwat", "Prachi Mandlik"], "note": null, "special": null, "span": ["101", "102", "103", "104", "105"]}, {"id": "102", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Ravi Bhagwat", "Dilip Bhagwat", "Ashok Bhagwat", "Dipak Bhite", "Mona Bhagwat", "Prachi Mandlik"], "note": null, "special": null, "span": ["101", "102", "103", "104", "105"]}, {"id": "103", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Ravi Bhagwat", "Dilip Bhagwat", "Ashok Bhagwat", "Dipak Bhite", "Mona Bhagwat", "Prachi Mandlik"], "note": null, "special": null, "span": ["101", "102", "103", "104", "105"]}, {"id": "104", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Ravi Bhagwat", "Dilip Bhagwat", "Ashok Bhagwat", "Dipak Bhite", "Mona Bhagwat", "Prachi Mandlik"], "note": null, "special": null, "span": ["101", "102", "103", "104", "105"]}, {"id": "105", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Ravi Bhagwat", "Dilip Bhagwat", "Ashok Bhagwat", "Dipak Bhite", "Mona Bhagwat", "Prachi Mandlik"], "note": null, "special": null, "span": ["101", "102", "103", "104", "105"]}, {"id": "106", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Lalita Shendge", "Avi Buley"], "note": null, "special": null, "span": ["106", "107", "108"]}, {"id": "107", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Lalita Shendge", "Avi Buley"], "note": null, "special": null, "span": ["106", "107", "108"]}, {"id": "108", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Lalita Shendge", "Avi Buley"], "note": null, "special": null, "span": ["106", "107", "108"]}, {"id": "109", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Rahul Bhand"], "note": null, "special": null, "span": ["109", "110", "111"]}, {"id": "110", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Rahul Bhand"], "note": null, "special": null, "span": ["109", "110", "111"]}, {"id": "111", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Rahul Bhand"], "note": null, "special": null, "span": ["109", "110", "111"]}, {"id": "112", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Manohar Pable"], "note": null, "special": null}, {"id": "113", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Bride’s room — Gunjan"], "note": null, "special": "bride"}, {"id": "114", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Groom’s room — Adarsh"], "note": null, "special": "groom"}, {"id": "115", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Ayushi", "Khushi"], "note": null, "special": null}, {"id": "116", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Prem", "Animesh", "Gaurav", "Aryan", "Devendra", "Ayush"], "note": "Gunjan’s office friends", "special": null, "span": ["116", "117"]}, {"id": "117", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Prem", "Animesh", "Gaurav", "Aryan", "Devendra", "Ayush"], "note": "Gunjan’s office friends", "special": null, "span": ["116", "117"]}, {"id": "118", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": ["Anany Panwar"], "note": null, "special": null}, {"id": "119", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": [], "note": "Common rooms for Gunjan & Adarsh’s friends", "special": null, "span": ["119", "120"]}, {"id": "120", "kind": "c1", "grp": "c1", "side": "bride", "occ": "2", "extra": "1", "people": [], "note": "Common rooms for Gunjan & Adarsh’s friends", "special": null, "span": ["119", "120"]}, {"id": "121", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Anshul", "Shubham", "Aman"], "note": null, "special": null}, {"id": "122", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Venus", "Kratika", "Bhautik", "Arun"], "note": null, "special": null}, {"id": "123", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Shabana Khan Family"], "note": null, "special": null}, {"id": "124", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Santosh Ji Lahoti"], "note": null, "special": null}, {"id": "125", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Lalit Ji Khatti"], "note": null, "special": null}, {"id": "126", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Ruchi-Ayush Ji Joshi"], "note": null, "special": null}, {"id": "127", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Dilip Ji Tolambiya"], "note": null, "special": null}, {"id": "128", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Nathmal Ji Thada", "Gopal Ji Runwal"], "note": null, "special": null}, {"id": "129", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Sarika Nilesh Ji", "Indu Amit Ji"], "note": null, "special": null}, {"id": "130", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Tarun Jiji (Indore)"], "note": null, "special": null}, {"id": "131", "kind": "c1", "grp": "c1", "side": "groom", "occ": "2", "extra": "1", "people": ["Vinod Ji Khatti (Basanti Buaji)"], "note": null, "special": null}, {"id": "201", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Dilip Apurva"], "note": null, "special": null}, {"id": "202", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Shubham Maheshwari", "Rahul Runwal"], "note": null, "special": null}, {"id": "203", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Mona Negi", "Preeti Badsar", "Sweety"], "note": null, "special": null}, {"id": "204", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Neha Didwaniya", "Mili Gothwal (Udaipur)"], "note": null, "special": null}, {"id": "205", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Khushbu-Rishabh Kinjra"], "note": null, "special": null}, {"id": "206", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Sanjay Nathiya", "Dabbu Bhaiya"], "note": null, "special": null}, {"id": "207", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": [], "note": null, "special": null}, {"id": "208", "kind": "c2", "grp": "c2", "side": "groom", "occ": "4", "extra": "1", "people": ["Rani-Gopal Kayath", "Veena Rajesh Apurva"], "note": null, "special": null}, {"id": "209", "kind": "c2", "grp": "c2", "side": "groom", "occ": "4", "extra": "1", "people": ["Mohan Ji Chhaparwal", "Dilip Ji Dangda", "Raju Thada"], "note": null, "special": null}, {"id": "210", "kind": "c2", "grp": "c2", "side": "groom", "occ": "4", "extra": "1", "people": ["Jagdish Tolambiya", "Poonam Tolambiya", "Mohan Tolambiya", "Vimla Jiji", "Anita Rau"], "note": null, "special": null}, {"id": "211", "kind": "c2", "grp": "c2", "side": "groom", "occ": "4", "extra": "1", "people": ["Ashok Ji", "Manohar Ji Untwal"], "note": null, "special": null}, {"id": "212", "kind": "c2", "grp": "c2", "side": "groom", "occ": "4", "extra": "1", "people": ["Girish Ji Thada", "Purushottam Ji", "Lakshmi Masi", "Shakuntala Masi"], "note": null, "special": null}, {"id": "213", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Satish Bula", "Suresh Runwal"], "note": null, "special": null}, {"id": "214", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Arun Bhaiya", "Sanjay Bhaiya", "Jabalpur Mamiji"], "note": null, "special": null}, {"id": "215", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Manish Ji Saran"], "note": null, "special": null}, {"id": "216", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Garima Gunjan Namdev"], "note": null, "special": null}, {"id": "217", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Suraj Ji Verma", "Satish Ji Pandla", "Narendra Bedi"], "note": null, "special": null}, {"id": "218", "kind": "c2", "grp": "c2", "side": "groom", "occ": "2", "extra": "1", "people": ["Punam Ji Lundar"], "note": null, "special": null}, {"id": "219", "kind": "c2", "grp": "c2", "side": "groom", "occ": "8", "extra": "", "people": ["Mohan Ji Saran", "Nilesh Ji Namdev", "Seema Ji Runwal"], "note": null, "special": null}, {"id": "DM1", "kind": "dorm", "grp": "dorm", "side": "groom", "occ": "8", "extra": "", "people": ["Pankaj Ji Navkhare (Burhanpur)"], "note": null, "special": null}, {"id": "DM2", "kind": "dorm", "grp": "dorm", "side": "groom", "occ": "8", "extra": "", "people": ["Sandeep Ji Neria", "Kapil Bula", "Sharda Jiji"], "note": null, "special": null}, {"id": "DM3", "kind": "dorm", "grp": "dorm", "side": "crew", "occ": "8", "extra": "", "people": ["Event team", "Photographer"], "note": "Wedding crew", "special": null, "span": ["DM3", "DM4"]}, {"id": "DM4", "kind": "dorm", "grp": "dorm", "side": "crew", "occ": "8", "extra": "", "people": ["Event team", "Photographer"], "note": "Wedding crew", "special": null, "span": ["DM3", "DM4"]}, {"id": "DM5", "kind": "dorm", "grp": "dorm", "side": "groom", "occ": "8", "extra": "", "people": [], "note": null, "special": null}, {"id": "DM6", "kind": "dorm", "grp": "dorm", "side": "groom", "occ": "8", "extra": "", "people": [], "note": null, "special": null}];
+const byId = Object.fromEntries(ROOMS.map(r=>[r.id,r]));
+const LAYOUTS = {
+  desk:{ vb:'40 70 1140 830', cls:'',
+    walks:[[505,110,34,450],[735,110,34,450],[60,552,1110,22]], dash:'M300 556 V 105 H 980', villasLbl:[640,90],
+    phere:[637,300,72], lands:{hall:[320,590,310,120],haldi:[275,752,370,125],pool:[680,745,255,132],hall2:[790,610,150,96]},
+    vL:330, vR:795, vTop:114, VW:150, VH:54, step:63, uw:22, uh:26, us:30,
+    groups:{c1:{x:70,y:585,w:225,h:150,cols:8}, c2:{x:965,y:625,w:200,h:170,cols:5}, dorm:{x:70,y:760,w:180,h:120,cols:3}}, chMax:26 },
+  mob:{ vb:'0 0 640 1135', cls:'mob',
+    walks:[[193,40,26,545],[421,40,26,545],[0,585,640,18]], dash:null, villasLbl:[320,22],
+    phere:[320,300,72], lands:{hall:[20,790,280,95],haldi:[20,1025,280,100],pool:[340,900,280,115],hall2:[340,615,280,80]},
+    vL:20, vR:470, vTop:50, VW:150, VH:62, step:76, uw:27, uh:32, us:33,
+    groups:{c1:{x:20,y:615,w:280,h:160,cols:8}, c2:{x:340,y:710,w:280,h:175,cols:5}, dorm:{x:20,y:900,w:280,h:110,cols:3}}, chMax:30 }
+};
+let LAY=null, GROUPS=null;
+const LEFT=['M','L','K','J','I','H'], RIGHT=['A','B','C','D','E','F','G'];
+const SVGNS='http://www.w3.org/2000/svg';
+const map=document.getElementById('map');
+let sideFilter='all';
+
+function el(tag,attrs={},parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,cls,anchor='middle'){const t=el('text',{x,y,'text-anchor':anchor,'dominant-baseline':'central',class:cls||''},parent);t.textContent=s;return t}
+function star(parent,cx,cy,s=1){el('path',{class:'star',d:'M0-6l1.8 3.9 4.2.5-3.1 2.9.8 4.2L0 3.4-3.7 5.5l.8-4.2L-6-1.6l4.2-.5z',transform:`translate(${cx} ${cy}) scale(${s})`},parent)}
+const GNAME={c1:'Cottage 1',c2:'Cottage 2',dorm:'Dormitory'};
+function isLead(r){return !r.span||r.span[0]===r.id}
+function lead(r){return r.span?byId[r.span[0]]:r}
+function codeOf(r){if(r.kind==='dorm')return 'Hall '+(r.span?r.span[0].slice(2)+'–'+r.span[r.span.length-1].slice(2):r.id.slice(2));return r.span?`${r.span[0]}–${r.span[r.span.length-1]}`:r.id}
+function titleOf(r){const c=codeOf(r);if(r.kind==='villa')return 'Villa '+c;if(r.kind==='dorm')return 'Dormitory · '+c;return (r.span?'Rooms ':'Room ')+c}
+function groupLabel(g){return /^[A-M]$/.test(g)?`Villa ${g}`:GNAME[g]}
+function roomsIn(g){return ROOMS.filter(r=>r.grp===g)}
+function sideOfGroup(g){const s=new Set(roomsIn(g).map(r=>r.side));return s.size===1?[...s][0]:'mixed'}
+let cellEls={}, groupEls={};
+
+function drawMap(){
+  const mob=matchMedia('(max-width: 700px)').matches;
+  const next=mob?LAYOUTS.mob:LAYOUTS.desk;
+  if(next===LAY) return; LAY=next; GROUPS=LAY.groups;
+  map.innerHTML=''; cellEls={}; groupEls={}; ringEls=[];
+  map.setAttribute('viewBox',LAY.vb); map.setAttribute('class',LAY.cls);
+  LAY.walks.forEach(([x,y,w,h])=>el('rect',{class:'walk',x,y,width:w,height:h,rx:Math.min(w,h)/2},map));
+  if(LAY.dash) el('path',{class:'dash',d:LAY.dash},map);
+  txt(map,LAY.villasLbl[0],LAY.villasLbl[1],'VILLAS','vlbl');
+  const land=el('g',{class:'land'},map), Ld=LAY.lands;
+  const [px,py,pr]=LAY.phere; el('circle',{cx:px,cy:py,r:pr},land); txt(land,px,py-17,'🔥','ico'); txt(land,px,py+18,'Phere');
+  const box=(k,label,ico)=>{const [x,y,w,h]=Ld[k];el('rect',{x,y,width:w,height:h,rx:14},land);
+    if(ico){txt(land,x+w/2,y+h/2-17,ico,'ico');txt(land,x+w/2,y+h/2+18,label)}else txt(land,x+w/2,y+h/2,label)};
+  box('hall','Hall'); box('hall2','Hall 2'); box('haldi','Haldi Ground','🌼'); box('pool','Swimming Pool','🏊');
+
+  LEFT.forEach((L,i)=>villa(L,LAY.vL,LAY.vTop+i*LAY.step));
+  RIGHT.forEach((L,i)=>villa(L,LAY.vR,LAY.vTop+i*LAY.step));
+  function villa(L,x,y){
+    const rs=roomsIn(L); if(!rs.length) return;
+    const {VW,VH,uw,uh,us}=LAY, side=sideOfGroup(L);
+    const g=el('g',{class:'bld',tabindex:0,role:'button','aria-label':`Villa ${L}`},map);
+    el('rect',{class:'shell',x,y,width:VW,height:VH,rx:12,fill:side==='bride'?'var(--bride-soft)':'var(--groom-soft)',stroke:side==='bride'?'var(--bride-mid)':'var(--groom-mid)'},g);
+    txt(g,x+25,y+VH/2,L,'big').setAttribute('fill',side==='bride'?'var(--bride)':'var(--groom)');
+    [1,2,3].forEach((n,j)=>{
+      const r=byId[L+n]; const cx=x+VW-14-uw/2-(2-j)*us, cy=y+VH/2;
+      if(!r){ el('rect',{x:cx-uw/2,y:cy-uh/2,width:uw,height:uh,rx:5,fill:'none',stroke:'#E1D6C9','stroke-dasharray':'2 3'},g); return;}
+      const free=!r.people.length && !r.note;
+      const c=el('rect',{class:`u ${r.side}${free?' free':''}`,x:cx-uw/2,y:cy-uh/2,width:uw,height:uh,rx:5,'data-id':r.id},g);
+      const t=txt(g,cx,cy+.5,n,'ut'+(free?' free':''));
+      cellEls[r.id]=[c,t];
+    });
+    g.addEventListener('click',()=>openGroup(L));
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGroup(L)}});
+    groupEls[L]={g,box:{x,y,w:VW,h:VH}};
+  }
+  for(const k of ['c1','c2','dorm']){
+    const G=GROUPS[k], rs=roomsIn(k);
+    const g=el('g',{class:'bld',tabindex:0,role:'button','aria-label':GNAME[k]},map);
+    el('rect',{class:'shell',x:G.x,y:G.y,width:G.w,height:G.h,rx:14,fill:'#FFFDF8',stroke:'#D8C6AE'},g);
+    txt(g,G.x+14,G.y+20,GNAME[k],'title','start');
+    const pad=12, top=G.y+40, cw=(G.w-pad*2)/G.cols, rowsN=Math.ceil(rs.length/G.cols), ch=Math.min(LAY.chMax,(G.h-50)/rowsN);
+    rs.forEach((r,i)=>{
+      const cx=G.x+pad+(i%G.cols)*cw, cy=top+Math.floor(i/G.cols)*ch;
+      const free=!r.people.length && !r.note;
+      const c=el('rect',{class:`u ${r.side}${free?' free':''}`,x:cx+1.5,y:cy+1.5,width:cw-3,height:ch-3,rx:4,'data-id':r.id},g);
+      const lab = k==='dorm'? r.id.slice(2) : r.id.slice(-2);
+      const t=txt(g,cx+cw/2,cy+ch/2+.5,lab,'ut'+(free?' free':'')+(k==='dorm'?' dl':''));
+      cellEls[r.id]=[c,t];
+      if(r.special) star(g,cx+cw-4,cy+3,.8);
+    });
+    g.addEventListener('click',()=>openGroup(k));
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGroup(k)}});
+    groupEls[k]={g,box:{x:G.x,y:G.y,w:G.w,h:G.h}};
+  }
+  if(typeof applySide==='function' && sideFilter!=='all') applySide();
+}
+let ringEls=[];
+
+/* ---------- highlight ---------- */
+function clearHighlight(){ringEls.forEach(e=>e.remove());ringEls=[]}
+function highlight(roomId){
+  clearHighlight();
+  const r=byId[roomId]; if(!r) return;
+  const b=groupEls[r.grp].box;
+  ringEls.push(el('rect',{class:'ring',x:b.x-6,y:b.y-6,width:b.w+12,height:b.h+12,rx:16},map));
+  (r.span||[roomId]).forEach(rid=>{const c=cellEls[rid]&&cellEls[rid][0];
+  if(c){const x=+c.getAttribute('x'),y=+c.getAttribute('y'),w=+c.getAttribute('width'),h=+c.getAttribute('height');
+    ringEls.push(el('rect',{class:'cellhit',x:x-2.5,y:y-2.5,width:w+5,height:h+5,rx:6},map));}});
+  // bring into view
+  const card=document.getElementById('mapcard');
+  const top=card.getBoundingClientRect().top+scrollY-70;
+  if(Math.abs(scrollY-top)>40) scrollTo({top,behavior:'smooth'});
+  const sc=document.getElementById('mapscroll');
+  if(sc.scrollWidth>sc.clientWidth){
+    const vb=map.viewBox.baseVal, ratio=map.getBoundingClientRect().width/vb.width;
+    sc.scrollTo({left:(b.x+b.w/2-vb.x)*ratio-sc.clientWidth/2,behavior:'smooth'});
+  }
+}
+
+/* ---------- side filter ---------- */
+function applySide(){
+  map.classList.toggle('dim',sideFilter!=='all');
+  for(const id in cellEls){const keep=sideFilter==='all'||byId[id].side===sideFilter;cellEls[id].forEach(e=>e.classList.toggle('keep',keep))}
+  renderDir();
+}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+  sideFilter=b.dataset.side;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));applySide();
+}));
+
+/* ---------- sheet ---------- */
+const sheet=document.getElementById('sheet'),backdrop=document.getElementById('backdrop');
+function sideName(s){return s==='bride'?'Bride side':s==='crew'?'Event crew':'Groom side'}
+function unitHTML(r,hitName){
+  const people=r.people.length?`<div class="people">${r.people.map(p=>`<span class="person${r.special?' vip':''}${hitName&&p===hitName?' hit':''}">${esc(p)}</span>`).join('')}</div>`
+    : (r.note?'':`<div class="none">Not allotted yet</div>`);
+  const n=r.span?r.span.length:1;const cap=r.span?`${n} rooms · ${n*(+r.occ||0)} guests`:`${r.occ?r.occ+' guests':''}${r.extra?` · +${r.extra} extra bed`:''}`;
+  return `<div class="unit" id="u-${r.id}"><div class="top"><span class="code ${r.side}">${codeOf(r)}</span><span class="pill ${r.side}">${sideName(r.side)}</span><span class="cap">${cap}</span></div>${people}${r.note?`<div class="note">${esc(r.note)}</div>`:''}</div>`;
+}
+function openSheet(peek){sheet.classList.toggle('peek',!!peek);sheet.classList.add('show');backdrop.classList.toggle('show',!peek);document.getElementById('shBody').scrollTop=0}
+function closeSheet(){sheet.classList.remove('show');backdrop.classList.remove('show');clearHighlight()}
+document.getElementById('shClose').onclick=closeSheet;backdrop.onclick=closeSheet;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+function openGroup(g,focusId,hitName){
+  let rs=roomsIn(g);
+  const total=rs.length, filled=rs.filter(r=>r.people.length||r.note).length;
+  document.getElementById('shTitle').textContent=groupLabel(g);
+  document.getElementById('shMeta').textContent=`${filled} of ${total} rooms allotted`+(sideOfGroup(g)!=='mixed'?' · '+sideName(sideOfGroup(g)):'');
+  const big=rs.length>6;
+  const hide=big && !document.getElementById('hideEmpty').checked ? false : big;
+  rs=rs.filter(isLead);
+  let show=hide?rs.filter(r=>r.people.length||r.note||r.id===focusId):rs;
+  if(sideFilter!=='all') show=show.filter(r=>r.side===sideFilter||r.id===focusId);
+  const body=document.getElementById('shBody');
+  body.innerHTML=(hide&&show.length<total?`<div class="hint" style="padding:0 4px 10px">Showing allotted rooms only</div>`:'')+show.map(r=>unitHTML(r,r.id===focusId?hitName:null)).join('')||'<div class="none" style="padding:6px">No rooms for this side here.</div>';
+  document.getElementById('shFoot').innerHTML='';
+  openSheet(false);
+  if(focusId){highlight(focusId);const u=document.getElementById('u-'+focusId);if(u){u.classList.add('hit');setTimeout(()=>u.scrollIntoView({block:'center',behavior:'smooth'}),280)}}
+  else{clearHighlight();const b=groupEls[g].box;ringEls.push(el('rect',{class:'ring',x:b.x-6,y:b.y-6,width:b.w+12,height:b.h+12,rx:16},map))}
+}
+function openRoom(id,hitName){
+  const r=lead(byId[id]);id=r.id;
+  document.getElementById('shTitle').textContent=titleOf(r);
+  document.getElementById('shMeta').textContent=r.kind==='villa'?`In Villa block ${r.grp} — highlighted on the map`:`In ${groupLabel(r.grp)} — highlighted on the map`;
+  document.getElementById('shBody').innerHTML=unitHTML(r,hitName);
+  document.getElementById('shFoot').innerHTML=`<button class="btn ghost" id="seeAll">See everyone in ${groupLabel(r.grp)}</button>`;
+  document.getElementById('seeAll').onclick=()=>openGroup(r.grp,id,hitName);
+  openSheet(true);highlight(id);
+}
+
+/* ---------- directory ---------- */
+function renderDir(){
+  const hide=document.getElementById('hideEmpty').checked;
+  const order=[...LEFT.slice().reverse(),...RIGHT].sort().filter(g=>roomsIn(g).length);
+  const sections=[['Villas',order],['Cottage 1',['c1']],['Cottage 2',['c2']],['Dormitory',['dorm']]];
+  const open=new Set([...document.querySelectorAll('#dir details[open]')].map(d=>d.dataset.k));
+  const first=!document.querySelector('#dir details');
+  document.getElementById('dir').innerHTML=sections.map(([name,gs])=>{
+    let rs=gs.flatMap(roomsIn).filter(isLead);
+    if(sideFilter!=='all') rs=rs.filter(r=>r.side===sideFilter);
+    const all=rs.length; const filled=rs.filter(r=>r.people.length||r.note).length;
+    if(hide) rs=rs.filter(r=>r.people.length||r.note);
+    if(!all) return '';
+    const isOpen=first||open.has(name);
+    return `<details class="card group" data-k="${name}"${isOpen?' open':''}><summary><h3>${name}</h3><span class="count">${filled} of ${all} allotted<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="rows">${
+      rs.map(r=>`<button class="row" data-id="${r.id}"><span class="code ${r.side}">${codeOf(r)}</span><span class="names${r.people.length||r.note?'':' free'}">${r.people.length?r.people.map(esc).join(' · '):(r.note?esc(r.note):'Not allotted yet')}</span></button>`).join('')
+    }</div></details>`}).join('');
+  document.querySelectorAll('#dir .row').forEach(b=>b.onclick=()=>openRoom(b.dataset.id));
+}
+document.getElementById('hideEmpty').onchange=renderDir;
+
+/* ---------- fuzzy search ---------- */
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function skel(t){return t.replace(/w/g,'v').replace(/z/g,'j').replace(/ph/g,'f').replace(/([bcdgjkpst])h/g,'$1').replace(/ee/g,'i').replace(/oo/g,'u').replace(/(.)\1+/g,'$1').replace(/iya$/,'ia').replace(/ya$/,'a')}
+const STOP=new Set(['ji','shri','smt','and','family','friends','friend','members','total','room','the','of']);
+function dist(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;const d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+const INDEX=[];
+ROOMS.filter(isLead).forEach(r=>{
+  [...r.people,...(r.note?[r.note]:[])].forEach(p=>{
+    const toks=norm(p).split(' ').filter(t=>t&&!STOP.has(t));
+    INDEX.push({room:r,name:p,toks,sk:toks.map(skel)});
+  });
+});
+function tokScore(q,toks,sks){
+  const qs=skel(q);let best=9;
+  toks.forEach((t,i)=>{
+    const s=sks[i];
+    if(t===q||s===qs) best=Math.min(best,0);
+    else if(t.startsWith(q)||s.startsWith(qs)) best=Math.min(best,.4);
+    else if(qs.length>=4){const d=Math.min(dist(qs,s),dist(qs,s.slice(0,qs.length)));const lim=qs.length>=7?2:1;if(d<=lim)best=Math.min(best,d+ (s.length>qs.length+1?.3:0))}
+  });
+  return best;
+}
+function search(raw){
+  const q=norm(raw); if(!q) return [];
+  const out=[];
+  // room number match
+  const compact=q.replace(/\s/g,'');
+  ROOMS.forEach(r=>{const id=r.id.toLowerCase();
+    if(id===compact||(r.kind==='dorm'&&('dorm'+id.slice(2)===compact||'hall'+id.slice(2)===compact))&&!out.some(o=>o.room===lead(r))) out.push({room:lead(r),name:null,score:-1})});
+  const qt=q.split(' ').filter(t=>t&&!STOP.has(t));
+  if(qt.length) INDEX.forEach(e=>{
+    let tot=0;for(const t of qt){const s=tokScore(t,e.toks,e.sk);if(s>=9){tot=null;break}tot+=s}
+    if(tot!==null) out.push({room:e.room,name:e.name,score:tot});
+  });
+  out.sort((a,b)=>a.score-b.score||a.room.id.localeCompare(b.room.id,undefined,{numeric:true}));
+  return out.filter(o=>sideFilter==='all'||o.room.side===sideFilter).slice(0,12);
+}
+function hl(name,raw){
+  const qt=norm(raw).split(' ').filter(t=>t.length>1&&!STOP.has(t));let h=esc(name);
+  qt.forEach(t=>{h=h.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return h;
+}
+const qEl=document.getElementById('q'),resEl=document.getElementById('results'),clr=document.getElementById('clear'),combo=document.getElementById('combo');
+let current=[],active=-1;
+function where(r){return r.kind==='villa'||r.kind==='dorm'?`${titleOf(r)} · ${sideName(r.side)}`:`${groupLabel(r.grp)} · ${titleOf(r)} · ${sideName(r.side)}`}
+function renderResults(){
+  const v=qEl.value;clr.classList.toggle('show',!!v);
+  if(!v.trim()){resEl.classList.remove('show');combo.setAttribute('aria-expanded','false');return}
+  current=search(v);active=current.length?0:-1;
+  resEl.innerHTML=current.length?current.map((o,i)=>`<button class="res${i===active?' active':''}" role="option" data-i="${i}"><span class="code ${o.room.side}">${codeOf(o.room)}</span><span class="who"><div class="nm">${o.name?hl(o.name,v):titleOf(o.room)}</div><div class="where">${o.name?where(o.room):(o.room.people.join(', ')||'Not allotted yet')}</div></span></button>`).join('')
+    :`<div class="empty-res">No match for “${esc(v)}”. Try just the first name or surname.</div>`;
+  resEl.classList.add('show');combo.setAttribute('aria-expanded','true');
+  resEl.querySelectorAll('.res').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function pick(i){const o=current[i];if(!o)return;resEl.classList.remove('show');qEl.blur();openRoom(o.room.id,o.name)}
+qEl.addEventListener('input',renderResults);
+qEl.addEventListener('focus',()=>{if(qEl.value.trim())renderResults()});
+qEl.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!current.length)return;active=(active+(e.key==='ArrowDown'?1:-1)+current.length)%current.length;resEl.querySelectorAll('.res').forEach((b,i)=>b.classList.toggle('active',i===active));resEl.children[active].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){e.preventDefault();pick(active<0?0:active)}
+});
+clr.onclick=()=>{qEl.value='';renderResults();clearHighlight();qEl.focus()};
+document.addEventListener('click',e=>{if(!combo.contains(e.target))resEl.classList.remove('show')});
+
+drawMap();renderDir();
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const before=LAY;drawMap();if(LAY!==before&&sheet.classList.contains('show'))closeSheet()},150)});
+</script>
+</body>
+</html>
